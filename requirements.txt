@@ -1,0 +1,7 @@
+Flask==3.0.0
+Pillow
+markdown2==2.4.12
+python-magic==0.4.27
+Werkzeug==3.0.1
+gunicorn==21.2.0
+gevent

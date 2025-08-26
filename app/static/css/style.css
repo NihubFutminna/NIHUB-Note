@@ -1,0 +1,884 @@
+/* Modern CSS with animations and effects */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-color: #f093fb;
+    --background-color: #0f0f23;
+    --surface-color: #1a1a2e;
+    --card-color: #16213e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-muted: #6c7293;
+    --border-color: #2a2d47;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --error-color: #f44336;
+    --shadow-light: rgba(102, 126, 234, 0.1);
+    --shadow-medium: rgba(102, 126, 234, 0.2);
+    --shadow-heavy: rgba(0, 0, 0, 0.3);
+}
+
+/* Light Theme Variables (Neomorphism) */
+:root.light-theme {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-color: #f093fb;
+    --background-color: #f0f2f5;
+    --surface-color: #ffffff;
+    --card-color: #f8f9fa;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+    --text-muted: #95a5a6;
+    --border-color: #e1e8ed;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --error-color: #e74c3c;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --shadow-heavy: rgba(0, 0, 0, 0.15);
+    --neomorph-shadow-1: 8px 8px 16px rgba(0, 0, 0, 0.1);
+    --neomorph-shadow-2: -8px -8px 16px rgba(255, 255, 255, 0.8);
+    --neomorph-inset-1: inset 4px 4px 8px rgba(0, 0, 0, 0.1);
+    --neomorph-inset-2: inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth transitions for theme switching */
+*,
+*::before,
+*::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--background-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Animated background gradient */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg,
+            rgba(102, 126, 234, 0.1) 0%,
+            rgba(118, 75, 162, 0.1) 25%,
+            rgba(240, 147, 251, 0.1) 50%,
+            rgba(102, 126, 234, 0.1) 75%,
+            rgba(118, 75, 162, 0.1) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: relative;
+}
+
+/* Header Styles */
+.header {
+    background: var(--surface-color);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px var(--shadow-light);
+}
+
+/* Light theme neomorphism for header */
+:root.light-theme .header {
+    background: var(--surface-color);
+    backdrop-filter: none;
+    border-bottom: none;
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2);
+}
+
+.header-left,
+.header-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    justify-content: flex-end;
+}
+
+.header-center {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.logo i {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.note-title-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    min-width: 200px;
+    max-width: 400px;
+}
+
+.note-title-input:focus {
+    outline: none;
+    background: var(--card-color);
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+/* Light theme neomorphism for title input */
+:root.light-theme .note-title-input {
+    background: var(--surface-color);
+    box-shadow: var(--neomorph-inset-1), var(--neomorph-inset-2);
+}
+
+:root.light-theme .note-title-input:focus {
+    background: var(--surface-color);
+    box-shadow: var(--neomorph-inset-1), var(--neomorph-inset-2), 0 0 0 2px var(--primary-color);
+}
+
+.note-title-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Button Styles */
+.btn {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Light theme neomorphism for buttons */
+:root.light-theme .btn {
+    background: var(--surface-color);
+    border: none;
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2);
+}
+
+:root.light-theme .btn:hover {
+    background: var(--surface-color);
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2), 0 0 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-1px);
+}
+
+:root.light-theme .btn:active {
+    box-shadow: var(--neomorph-inset-1), var(--neomorph-inset-2);
+    transform: translateY(1px);
+}
+
+:root.light-theme .btn-toolbar.active {
+    background: var(--surface-color);
+    box-shadow: var(--neomorph-inset-1), var(--neomorph-inset-2);
+    color: var(--primary-color);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 10px;
+}
+
+/* Special styling for theme toggle button */
+#theme-toggle-btn {
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#theme-toggle-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.btn-toolbar {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 2px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-toolbar.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Toolbar Styles */
+.toolbar {
+    background: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 73px;
+    z-index: 90;
+    backdrop-filter: blur(20px);
+}
+
+/* Light theme neomorphism for toolbar */
+:root.light-theme .toolbar {
+    background: var(--surface-color);
+    border-bottom: none;
+    backdrop-filter: none;
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2);
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toolbar-separator {
+    width: 1px;
+    height: 24px;
+    background: var(--border-color);
+    margin: 0 8px;
+}
+
+.color-picker-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 2px;
+}
+
+.color-picker {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: transparent;
+    margin: 0;
+    overflow: hidden;
+}
+
+.color-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    user-select: none;
+    font-weight: 500;
+}
+
+.color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.color-picker::-webkit-color-swatch {
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 24px;
+    overflow: auto;
+}
+
+.editor-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow-heavy);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light theme neomorphism for editor container */
+:root.light-theme .editor-container {
+    background: var(--surface-color);
+    border: none;
+    backdrop-filter: none;
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.editor {
+    min-height: 500px;
+    padding: 32px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-primary);
+    outline: none;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.editor:focus {
+    outline: none;
+}
+
+.editor p {
+    margin-bottom: 16px;
+}
+
+.editor h1,
+.editor h2,
+.editor h3,
+.editor h4,
+.editor h5,
+.editor h6 {
+    color: var(--primary-color);
+    margin: 24px 0 16px 0;
+    font-weight: 600;
+}
+
+.editor h1 {
+    font-size: 2.2em;
+}
+
+.editor h2 {
+    font-size: 1.8em;
+}
+
+.editor h3 {
+    font-size: 1.5em;
+}
+
+.editor h4 {
+    font-size: 1.3em;
+}
+
+.editor h5 {
+    font-size: 1.1em;
+}
+
+.editor h6 {
+    font-size: 1em;
+}
+
+.editor ul,
+.editor ol {
+    margin: 16px 0;
+    padding-left: 24px;
+}
+
+.editor li {
+    margin-bottom: 8px;
+}
+
+.editor img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 16px 0;
+    box-shadow: 0 4px 12px var(--shadow-medium);
+    transition: transform 0.3s ease;
+}
+
+.editor img:hover {
+    transform: scale(1.02);
+}
+
+.editor a {
+    color: var(--primary-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.editor a:hover {
+    border-bottom-color: var(--primary-color);
+}
+
+/* Editor placeholder and hint text styling */
+.editor-placeholder {
+    color: var(--text-muted) !important;
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 8px !important;
+    user-select: none;
+    pointer-events: none;
+}
+
+.editor-hint {
+    color: var(--text-muted) !important;
+    font-size: 12px;
+    opacity: 0.5;
+    margin-bottom: 24px !important;
+    font-style: italic;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Hide placeholder and hint when editor has real content */
+.editor:not(:empty) .editor-placeholder,
+.editor:not(:empty) .editor-hint {
+    display: none;
+}
+
+.editor blockquote {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 16px;
+    margin: 16px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.editor code {
+    background: var(--background-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 0.9em;
+}
+
+.editor pre {
+    background: var(--background-color);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+.editor pre code {
+    background: none;
+    padding: 0;
+}
+
+.editor table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    background: var(--card-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.editor table th,
+.editor table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+}
+
+.editor table th {
+    background: var(--surface-color);
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.editor table tr:nth-child(even) {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.editor table tr:hover {
+    background: rgba(102, 126, 234, 0.1);
+    transition: background-color 0.2s ease;
+}
+
+/* Status Bar */
+.status-bar {
+    background: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    padding: 8px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    backdrop-filter: blur(20px);
+}
+
+/* Light theme neomorphism for status bar */
+:root.light-theme .status-bar {
+    background: var(--surface-color);
+    border-top: none;
+    backdrop-filter: none;
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2);
+}
+
+.status-left {
+    display: flex;
+    gap: 16px;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 15, 35, 0.8);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.loading-spinner {
+    background: var(--card-color);
+    padding: 24px 32px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px var(--shadow-heavy);
+}
+
+.loading-spinner i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    padding: 16px 20px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    box-shadow: 0 8px 32px var(--shadow-heavy);
+    backdrop-filter: blur(20px);
+    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Light theme neomorphism for toasts */
+:root.light-theme .toast {
+    background: var(--surface-color);
+    border: none;
+    backdrop-filter: none;
+    box-shadow: var(--neomorph-shadow-1), var(--neomorph-shadow-2);
+}
+
+.toast.success {
+    border-color: var(--success-color);
+}
+
+:root.light-theme .toast.success {
+    border: 2px solid var(--success-color);
+}
+
+.toast.error {
+    border-color: var(--error-color);
+}
+
+:root.light-theme .toast.error {
+    border: 2px solid var(--error-color);
+}
+
+.toast.warning {
+    border-color: var(--warning-color);
+}
+
+.toast-icon {
+    font-size: 18px;
+}
+
+.toast.success .toast-icon {
+    color: var(--success-color);
+}
+
+.toast.error .toast-icon {
+    color: var(--error-color);
+}
+
+.toast.warning .toast-icon {
+    color: var(--warning-color);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        padding: 12px 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header-left,
+    .header-center,
+    .header-right {
+        flex: none;
+    }
+
+    .toolbar {
+        padding: 12px 16px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .editor {
+        padding: 20px;
+        min-height: 400px;
+    }
+
+    .status-bar {
+        padding: 8px 16px;
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+
+    .status-left {
+        gap: 8px;
+    }
+
+    .toast {
+        min-width: auto;
+        max-width: calc(100vw - 40px);
+    }
+}
+
+@media (max-width: 480px) {
+    .note-title-input {
+        min-width: 150px;
+        max-width: 250px;
+        font-size: 16px;
+    }
+
+    .editor {
+        font-size: 14px;
+        padding: 16px;
+    }
+
+    .toolbar-group {
+        gap: 2px;
+    }
+
+    .btn-toolbar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    .color-picker {
+        width: 32px;
+        height: 32px;
+    }
+
+    .color-label {
+        font-size: 9px;
+    }
+
+    .color-picker-container {
+        gap: 2px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Selection Styling */
+::selection {
+    background: var(--primary-color);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Focus States */
+button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Animations for interactive elements */
+.btn,
+.color-picker,
+.note-title-input {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glassmorphism effect for cards */
+.editor-container {
+    background: rgba(22, 33, 62, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.header,
+.toolbar,
+.status-bar {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
