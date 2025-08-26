@@ -49,7 +49,7 @@ notepad-app/
 
 1. **Navigate to project directory**:
    ```bash
-   cd /Users/johnolorunsogo/Projects/notepad-app
+   cd ~/notepad-app
    ```
 
 2. **Run the development server**:
@@ -65,15 +65,6 @@ notepad-app/
 1. **Using Gunicorn**:
    ```bash
    ./bin/gunicorn -c gunicorn.conf.py wsgi:app
-   ```
-
-2. **Using Docker**:
-   ```bash
-   # Build the container
-   docker build -t nihub-notepad .
-   
-   # Run the container
-   docker run -p 8080:8080 nihub-notepad
    ```
 
 3. **Access production app**:
@@ -194,10 +185,6 @@ export FLASK_ENV=production
 export PORT=8080
 ```
 
-### Docker Deployment
-```bash
-# Build production image
-docker build -t nihub-notepad:latest .
 
 # Run with environment variables
 docker run -p 8080:8080 \
